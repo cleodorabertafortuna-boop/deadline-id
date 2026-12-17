@@ -244,17 +244,21 @@ Kontribusi saya dalam project ini meliputi:
 
 ## 8. Keputusan Teknis
 
-**Validasi:** Semua input saya periksa lagi di server (`Kode.gs`), tidak hanya di browser. Validasi di browser hanya memberi umpan balik cepat kepada pengguna, sedangkan permintaan ke server bisa dibuat tanpa melewati halaman, sehingga server tetap harus memeriksa sendiri. Saya mengeceknya dengan [ISI: cara kamu mengujinya, mis. mengirim isian kosong atau terlalu panjang].
+**Validasi:** Semua input saya periksa dua kali. Validasi di browser (`Index.html`) memberi umpan balik cepat, misalnya "Format email tidak valid" atau "Judul minimal 3 karakter", sehingga data yang salah tidak sampai dikirim. Namun permintaan ke server bisa dibuat tanpa melewati halaman, jadi `Kode.gs` memeriksa ulang semua isian (panjang mapel, judul, deadline, prioritas, rentang progres 0–100, dan panjang catatan maksimal 500 karakter). Saya mengujinya dengan mengosongkan isian, memasukkan teks terlalu pendek atau terlalu panjang, dan memastikan pesan galat yang muncul sesuai.
 
-**Data:** Setiap aksi atas tugas memeriksa token sesi dan mencocokkan email pemilik. Dengan begitu, pengguna yang mengetahui ID tugas milik orang lain tetap tidak bisa membaca atau mengubahnya. Saya mengeceknya dengan [ISI: cara kamu mengujinya, mis. mencoba dengan dua akun berbeda].
+**Data:** Setiap aksi atas tugas (lihat, ubah, hapus) memeriksa token sesi, lalu mencocokkan email pemilik pada fungsi `cariBaris_`. Dengan begitu, pengguna yang mengetahui ID tugas milik orang lain tetap tidak bisa membaca atau mengubahnya. Saya mengujinya dengan membuat beberapa akun berbeda dan memastikan masing-masing hanya melihat tugasnya sendiri. Hasilnya terlihat di sheet `Tugas`, di mana setiap baris terhubung ke email pemiliknya.
 
-**Keamanan data:** Password saya simpan sebagai hash SHA-256 dengan salt per pengguna, bukan teks asli, supaya password tidak bisa dibaca walaupun isi spreadsheet terlihat. Isian mapel dan catatan diset sebagai teks agar tidak dieksekusi sebagai rumus spreadsheet.
+**Keamanan data:** Password disimpan sebagai hash SHA-256 dengan salt unik per pengguna, bukan teks asli, supaya password tidak bisa dibaca walaupun isi spreadsheet terlihat. Isian mapel, judul, dan catatan diset sebagai teks agar tidak dieksekusi sebagai rumus spreadsheet. Selain itu, semua teks yang ditampilkan di halaman melewati fungsi `esc()` agar tidak terbaca sebagai kode HTML.
 
-**Keadaan:** Tampilan memiliki tiga keadaan yang ditangani di satu tempat (memuat, galat, dan kosong), sehingga pengguna selalu mendapat umpan balik yang jelas, termasuk tombol **Coba lagi** saat terjadi galat.
+**Keadaan:** Tampilan memiliki tiga keadaan yang ditangani di satu fungsi (`isi`): memuat (kerangka berkilau), galat (pesan dan tombol **Coba lagi**), dan kosong (pesan sesuai halaman). Dengan begitu pengguna selalu mendapat umpan balik yang jelas, dan semua halaman berperilaku konsisten.
+
+**Interaksi:** Perubahan status, progres, dan penghapusan langsung tampil di layar tanpa menunggu server (optimistic update). Jika server gagal, tampilan dikembalikan seperti semula dan pengguna diberi tahu. Penghapusan ditunda 5 detik agar bisa diurungkan sebelum benar-benar dikirim.
+
+**Responsif:** Tata letak disesuaikan dengan breakpoint untuk laptop, tablet, dan HP. Sidebar berubah menjadi menu geser, ukuran input 16px agar iPhone tidak memperbesar layar otomatis, dan modal menjadi bottom sheet di HP. Saya mengujinya di emulator DevTools dengan beberapa ukuran layar, dan menemukan baris tugas yang melebar di layar 375px, lalu memperbaikinya dengan mengatur ulang lebar kolom grid.
 
 ## 9. Penggunaan AI
 
- AI digunakan sebagai alat bantu pada [ISI: bagian yang dibantu AI, mis. menyusun kode, memeriksa kesalahan, memperbaiki tampilan responsif, atau menyusun dokumentasi]. Saya [ISI: apa yang kamu kerjakan, ubah, uji, dan putuskan sendiri], dan memeriksa bahwa hasilnya sesuai dengan kode yang ada.
+AI digunakan sebagai alat bantu pada beberapa bagian: memperbaiki tampilan responsif di `Style.html`, menelusuri kendala akses deployment Google Apps Script, dan menyusun dokumentasi README. Saya sendiri yang menentukan fitur dan alur aplikasi, memasang dan menjalankan kode di Google Apps Script, menguji aplikasi dengan beberapa akun dan ukuran layar, mengatur deployment sampai bisa dibuka tanpa login Google, serta mengambil screenshot sebagai bukti. Setiap saran dari AI saya periksa dan coba sendiri, dan saya memastikan hasilnya sesuai dengan kode yang ada.
 
 
 ## 10. Bukti Visual Project
@@ -294,11 +298,12 @@ Kontribusi saya dalam project ini meliputi:
 
 ### C. Data di Google Sheets
 
-![Sheet Tugas](docs/09-sheet-tugas.png)
+<img width="1472" height="981" alt="image" src="https://github.com/user-attachments/assets/90c665e5-da1b-4e4e-beb4-eeb383c8fd51" />
+
 
 *Gambar 6. Sheet `Tugas` berisi data tugas (kolom email diburamkan).*
 
-![Sheet Pengguna](docs/10-sheet-pengguna.png)
+<img width="1262" height="1027" alt="image" src="https://github.com/user-attachments/assets/c098901d-4501-439f-a2c6-bdff852d5380" />
 
 *Gambar 10. Sheet `Pengguna` yang menyimpan salt dan hash, bukan password asli (data diburamkan).*
 
@@ -348,4 +353,4 @@ Sheet `Pengguna` dan `Tugas` beserta headernya dibuat otomatis saat pertama kali
 
 ## 14. Kredit
 
-Foto latar halaman masuk berasal dari [Unsplash](https://unsplash.com).
+Foto latar halaman masuk berasal dari [Unsplash](https://images.unsplash.com/photo-1758612215020-842383aadb9e?auto=format&fit=crop&w=1600&q=70).
