@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang='id'>
+<head>
+<base target='_top'>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
+<title>Deadline.id</title>
+<?!= include('Style'); ?>
+</head>
+<body>
+
+<svg width='0' height='0' style='position:absolute' aria-hidden='true'>
+  <symbol id='i-home' viewBox='0 0 24 24'><path d='M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z'/></symbol>
+  <symbol id='i-list' viewBox='0 0 24 24'><path d='M9 6h11M9 12h11M9 18h11M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2'/></symbol>
+  <symbol id='i-folder' viewBox='0 0 24 24'><path d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/></symbol>
+  <symbol id='i-clock' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></symbol>
+  <symbol id='i-check' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M8 12l3 3 5-6'/></symbol>
+  <symbol id='i-alert' viewBox='0 0 24 24'><path d='M12 3l10 18H2z'/><path d='M12 10v5M12 18h.01'/></symbol>
+  <symbol id='i-clip' viewBox='0 0 24 24'><rect x='6' y='4' width='12' height='17' rx='2'/><path d='M9 4h6v3H9zM9 12h6M9 16h4'/></symbol>
+  <symbol id='i-plus' viewBox='0 0 24 24'><path d='M12 5v14M5 12h14'/></symbol>
+  <symbol id='i-menu' viewBox='0 0 24 24'><path d='M4 6h16M4 12h16M4 18h16'/></symbol>
+  <symbol id='i-out' viewBox='0 0 24 24'><path d='M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9'/></symbol>
+</svg>
+
+<div id='boot' class='pesan' style='padding-top:30vh'>Memuat Deadline.id...</div>
+
+<!-- Masuk dan daftar -->
+<section id='auth' class='view' hidden>
+  <div class='brand'>
+    <h1>Deadline.id</h1>
+    <p>Kelola tugas dengan lebih terencana, prioritaskan pekerjaan, dan selesaikan setiap tanggung jawab tepat waktu.
+
+</p>
+    <ul>
+      <li>Pantau tenggat waktu setiap tugas secara real-time.</li>
+      <li>Atur prioritas berdasarkan tingkat urgensi.</li>
+      <li>Simpan dan kelola tugas melalui akun pribadi.</li>
+    </ul>
+  </div>
+  <div class='panel'>
+    <div>
+      <h2 id='judulAuth'>Selamat datang kembali</h2>
+      <p class='sub' id='subAuth'>Masuk untuk melihat tugasmu.</p>
+      <div class='seg'>
+        <button type='button' class='aktif' data-mode='masuk'>Masuk</button>
+        <button type='button' data-mode='daftar'>Daftar</button>
+      </div>
+      <form id='formAuth' novalidate>
+        <div class='field' id='fNama' hidden>
+          <label for='nama'>Nama</label>
+          <input type='text' id='nama' autocomplete='name'>
+          <span class='err' id='err-nama'></span>
+        </div>
+        <div class='field'>
+          <label for='email'>Email</label>
+          <input type='email' id='email' autocomplete='email'>
+          <span class='err' id='err-email'></span>
+        </div>
+        <div class='field'>
+          <label for='password'>Password</label>
+          <div class='pw'><input type='password' id='password' autocomplete='current-password'><button type='button' class='mata' id='mata'>Lihat</button></div>
+          <span class='err' id='err-password'></span>
+        </div>
+        <span class='err err-auth' id='err-auth'></span>
+        <button class='primary wide' id='btnAuth' type='submit'>Masuk</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Dashboard -->
+<div id='app' class='view' hidden>
+  <aside class='side' id='side'>
+    <div class='brand-s'>
+      <span class='mark'>D</span>
+      <div><b>Deadline.id</b><small>Manajemen tugas sekolah</small></div>
+    </div>
+    <div class='me'>
+      <i class='avatar'></i>
+      <div><b id='namaUser'></b><small id='infoUser'>0 tugas aktif</small></div>
+    </div>
+    <nav class='nav-s'>
+      <button type='button' class='nv aktif' data-hal='ringkasan'><svg class='ic'><use href='#i-home'/></svg>Ringkasan</button>
+      <button type='button' class='nv' data-hal='tugas'><svg class='ic'><use href='#i-list'/></svg>Tugas Saya</button>
+      <button type='button' class='nv' data-hal='mapel'><svg class='ic'><use href='#i-folder'/></svg>Per Mapel</button>
+      <button type='button' class='nv' data-hal='riwayat'><svg class='ic'><use href='#i-clock'/></svg>Riwayat</button>
+    </nav>
+   
+    <button type='button' class='keluar' id='btnKeluar'><svg class='ic'><use href='#i-out'/></svg>Keluar</button>
+  </aside>
+  <div class='scrim' id='scrim'></div>
+
+  <div class='isi'>
+    <header class='top'>
+      <button type='button' class='burger' id='burger' aria-label='Buka menu'><svg class='ic'><use href='#i-menu'/></svg></button>
+      <h1 id='judulHal'>Ringkasan</h1>
+      <div class='top-r'><span id='tanggal'></span><i class='avatar'></i></div>
+    </header>
+
+    <main id='konten'>
+      <!-- Halaman: Ringkasan -->
+      <section class='hal' id='hal-ringkasan'>
+        <div class='salam'><h2 id='salam'></h2><p id='ketSalam'></p></div>
+        <div class='stats'>
+          <div class='stat'><div class='stat-h'>Total tugas<span class='ikon'><svg class='ic'><use href='#i-clip'/></svg></span></div><b id='nTotal'>0</b><div class='garis'><i id='gTotal'></i></div></div>
+          <div class='stat'><div class='stat-h'>Belum selesai<span class='ikon'><svg class='ic'><use href='#i-clock'/></svg></span></div><b id='nBelum'>0</b><div class='garis'><i class='g-belum' id='gBelum'></i></div></div>
+          <div class='stat'><div class='stat-h'>Selesai<span class='ikon'><svg class='ic'><use href='#i-check'/></svg></span></div><b id='nSelesai'>0</b><div class='garis'><i class='g-selesai' id='gSelesai'></i></div></div>
+          <div class='stat'><div class='stat-h'>Mendesak<span class='ikon'><svg class='ic'><use href='#i-alert'/></svg></span></div><b id='nMendesak'>0</b><div class='garis'><i class='g-mendesak' id='gMendesak'></i></div></div>
+        </div>
+        <div class='card'>
+          <div class='card-b'>
+            <div class='progres-teks'><b id='persen'>0%</b><span id='ketProgres'>Belum ada tugas</span></div>
+            <div class='bar'><i id='bar'></i></div>
+          </div>
+        </div>
+        <div class='card'>
+          <div class='card-h'>
+            <span class='ikon'><svg class='ic'><use href='#i-clock'/></svg></span>
+            <div><h3>Tenggat Terdekat</h3><p>Tugas yang belum selesai, diurutkan dari yang paling dekat</p></div>
+            <button type='button' class='lihat' data-hal='tugas'>Lihat semua</button>
+          </div>
+          <div class='card-b' id='listMendesak'></div>
+        </div>
+      </section>
+
+      <!-- Halaman: Tugas Saya -->
+      <section class='hal' id='hal-tugas' hidden>
+        <div class='card'>
+          <div class='card-h'>
+            <span class='ikon'><svg class='ic'><use href='#i-plus'/></svg></span>
+            <div><h3>Tambah Tugas</h3><p>Tulis mapel, judul, dan tenggatnya</p></div>
+          </div>
+          <div class='card-b'>
+            <form id='form' novalidate>
+              <div class='fgrid'>
+                <div>
+                  <label for='mapel'>Mapel</label>
+                  <input type='text' id='mapel' placeholder='Contoh: Matematika' maxlength='40'>
+                  <span class='err' id='err-mapel'></span>
+                </div>
+                <div>
+                  <label for='deadline'>Deadline</label>
+                  <input type='date' id='deadline'>
+                  <span class='err' id='err-deadline'></span>
+                </div>
+                <div>
+                  <label for='prioritas'>Prioritas</label>
+                  <select id='prioritas'><option>Rendah</option><option selected>Sedang</option><option>Tinggi</option></select>
+                  <span class='err'></span>
+                </div>
+                <div class='s2'>
+                  <label for='judul'>Judul tugas</label>
+                  <input type='text' id='judul' placeholder='Contoh: Laporan praktikum'>
+                  <span class='err' id='err-judul'></span>
+                </div>
+                <div class='fbtn'>
+                  <button class='primary wide' id='btnSimpan' type='submit'>Tambah Tugas</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class='card'>
+          <div class='card-h'>
+            <span class='ikon'><svg class='ic'><use href='#i-list'/></svg></span>
+            <div><h3>Daftar Tugas</h3><p>Centang untuk menandai selesai</p></div>
+          </div>
+          <div class='card-b'>
+            <div class='pils' id='pils'>
+              <button type='button' class='pil aktif' data-filter='semua'>Semua<span id='cSemua'>0</span></button>
+              <button type='button' class='pil' data-filter='Belum'>Belum<span id='cBelum'>0</span></button>
+              <button type='button' class='pil' data-filter='Selesai'>Selesai<span id='cSelesai'>0</span></button>
+            </div>
+            <div class='cari-baris'><input type='search' id='cari' placeholder='Cari judul atau mapel... (tekan /)'><select id='urut' aria-label='Urutkan'><option value='deadline'>Urut: Deadline</option><option value='prioritas'>Urut: Prioritas</option><option value='mapel'>Urut: Mapel (A-Z)</option></select></div>
+            <div id='daftar'></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Halaman: Per Mapel -->
+      <section class='hal' id='hal-mapel' hidden>
+        <div class='card'>
+          <div class='card-h'>
+            <span class='ikon'><svg class='ic'><use href='#i-folder'/></svg></span>
+            <div><h3>Progres Per Mapel</h3><p>Dikelompokkan otomatis dari mapel yang kamu tulis</p></div>
+          </div>
+          <div class='card-b' id='listMapel'></div>
+        </div>
+      </section>
+
+      <!-- Halaman: Riwayat -->
+      <section class='hal' id='hal-riwayat' hidden>
+        <div class='card'>
+          <div class='card-h'>
+            <span class='ikon'><svg class='ic'><use href='#i-check'/></svg></span>
+            <div><h3>Tugas Selesai</h3><p>Hilangkan centang untuk mengembalikan ke daftar</p></div>
+          </div>
+          <div class='card-b' id='listRiwayat'></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class='modal' id='modal' hidden>
+  <div class='modal-box' role='dialog' aria-modal='true' aria-labelledby='mJudul'>
+    <h3 id='mJudul'></h3>
+    <p class='meta' id='mMeta'></p>
+    <label for='mSlider'>Progres pengerjaan: <b id='mPersen'>0%</b> <span id='mKurang'></span></label>
+    <div class='baris-p'>
+      <input type='range' id='mSlider' min='0' max='100' step='5' value='0'>
+      <input type='number' id='mAngka' min='0' max='100' aria-label='Persen progres'>
+    </div>
+    <span class='err' id='err-mangka'></span>
+    <div class='cepat' id='cepat'>
+      <button type='button' data-p='0'>0%</button><button type='button' data-p='25'>25%</button><button type='button' data-p='50'>50%</button><button type='button' data-p='75'>75%</button><button type='button' data-p='100'>Selesai</button>
+    </div>
+    <label for='mCatatan'>Catatan <small id='mHitung'>0/500</small></label>
+    <textarea id='mCatatan' rows='5' maxlength='500' placeholder='Contoh: BAB 1 sudah. Kurang hal 14 dan 15.'></textarea>
+    <div class='modal-aksi'>
+      <button type='button' class='ghost2' id='mBatal'>Batal</button>
+      <button type='button' class='primary' id='mSimpan'>Simpan</button>
+    </div>
+  </div>
+</div>
+<div id='toast'></div>
+
+<script>
+  // Satu variabel state menentukan tampilan: loading, error, atau ok
+  const state = { status: 'loading', tugas: [], filter: 'semua', q: '', galat: '', token: null, nama: '', mode: 'masuk', hal: 'ringkasan', urut: 'deadline', baruId: null, edit: null };
+  const $ = id => document.getElementById(id);
+  const KUNCI = 'deadlineid_token';
+  const JUDUL = { ringkasan: 'Ringkasan', tugas: 'Tugas Saya', mapel: 'Per Mapel', riwayat: 'Riwayat' };
+  const tertunda = {};
+  const PRI = { Tinggi: 0, Sedang: 1, Rendah: 2 };
+
+  function simpanToken(t) { try { t ? localStorage.setItem(KUNCI, t) : localStorage.removeItem(KUNCI); } catch (e) {} }
+  function ambilToken() { try { return localStorage.getItem(KUNCI); } catch (e) { return null; } }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  let waktuToast;
+  function toast(msg, aksi, fn, ms) {
+    const t = $('toast');
+    t.textContent = msg;
+    if (aksi) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = aksi;
+      b.onclick = () => { clearTimeout(waktuToast); t.style.display = 'none'; fn(); };
+      t.appendChild(b);
+    }
+    t.style.display = 'block';
+    clearTimeout(waktuToast);
+    waktuToast = setTimeout(() => { t.style.display = 'none'; }, ms || 3000);
+  }
+
+  // Angka statistik bergerak naik/turun, bukan langsung loncat
+  function animAngka(el, ke) {
+    const dari = Number(el.dataset.n || 0);
+    el.dataset.n = ke;
+    if (dari === ke || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = ke; return; }
+    const mulai = performance.now();
+    (function langkah(skrg) {
+      const p = Math.min((skrg - mulai) / 500, 1);
+      el.textContent = Math.round(dari + (ke - dari) * p);
+      if (p < 1) requestAnimationFrame(langkah);
+    })(mulai);
+  }
+
+  // Jam berjalan di header
+  function jam() {
+    const d = new Date();
+    $('tanggal').textContent = d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+      + ' \u00b7 ' + d.toLocaleTimeString('id-ID', { hour12: false });
+  }
+
+  function tampil(nama) {
+    ['boot', 'auth', 'app'].forEach(id => { $(id).hidden = id !== nama; });
+  }
+
+  function hariIni() {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return d;
+  }
+
+  function sisaWaktu(t) {
+    if (t.status === 'Selesai') return { teks: 'Selesai', kelas: 'u-done' };
+    const s = Math.round((new Date(t.deadline + 'T00:00:00') - hariIni()) / 86400000);
+    if (s < 0) return { teks: 'Terlambat ' + (-s) + ' hari', kelas: 'u-late' };
+    if (s === 0) return { teks: 'Hari ini', kelas: 'u-soon' };
+    if (s === 1) return { teks: 'Besok', kelas: 'u-soon' };
+    return { teks: s + ' hari lagi', kelas: 'u-ok' };
+  }
+
+  function tglPendek(iso) {
+    return new Date(iso + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+  }
+
+  // ===== Navigasi antar halaman (tanpa reload) =====
+  function tutupSide() { $('side').classList.remove('buka'); }
+
+  function buka(hal) {
+    state.hal = hal;
+    document.querySelectorAll('.hal').forEach(s => { s.hidden = s.id !== 'hal-' + hal; });
+    document.querySelectorAll('.nv').forEach(b => b.classList.toggle('aktif', b.dataset.hal === hal));
+    $('judulHal').textContent = JUDUL[hal];
+    tutupSide();
+    window.scrollTo(0, 0);
+  }
+
+  // ===== Sesi: masuk, daftar, keluar =====
+  function sesiHabis(err) {
+    if (!/Sesi berakhir/.test(err.message)) return false;
+    simpanToken(null);
+    state.token = null;
+    tampil('auth');
+    $('err-auth').textContent = err.message;
+    return true;
+  }
+
+  function mulaiSesi(token, nama) {
+    state.token = token;
+    state.nama = nama;
+    document.querySelectorAll('.avatar').forEach(a => { a.textContent = nama.trim().charAt(0).toUpperCase(); });
+    $('namaUser').textContent = nama;
+    const j = new Date().getHours();
+    const sapa = j < 11 ? 'Selamat pagi' : j < 15 ? 'Selamat siang' : j < 18 ? 'Selamat sore' : 'Selamat malam';
+    $('salam').textContent = sapa + ', ' + nama.split(' ')[0];
+    jam();
+    tampil('app');
+    buka('ringkasan');
+    muatData();
+  }
+
+  function setMode(mode) {
+    state.mode = mode;
+    const daftar = mode === 'daftar';
+    document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('aktif', b.dataset.mode === mode));
+    $('fNama').hidden = !daftar;
+    $('judulAuth').textContent = daftar ? 'Buat akun baru' : 'Selamat datang kembali';
+    $('subAuth').textContent = daftar ? 'Daftar gratis, tugasmu tersimpan rapi.' : 'Masuk untuk melihat tugasmu.';
+    $('btnAuth').textContent = daftar ? 'Daftar' : 'Masuk';
+    $('password').autocomplete = daftar ? 'new-password' : 'current-password';
+    ['nama', 'email', 'password', 'auth'].forEach(id => $('err-' + id).textContent = '');
+    document.querySelectorAll('#formAuth .invalid').forEach(el => el.classList.remove('invalid'));
+  }
+
+  // ===== C2: validasi di browser =====
+  function setErr(id, pesan) {
+    $('err-' + id).textContent = pesan;
+    $(id).classList.toggle('invalid', !!pesan);
+  }
+
+  function validasiAuth(d) {
+    $('err-auth').textContent = '';
+    if (state.mode === 'daftar') setErr('nama', d.nama.length < 2 ? 'Nama minimal 2 karakter.' : '');
+    else setErr('nama', '');
+    setErr('email', /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email) ? '' : 'Format email tidak valid.');
+    setErr('password', d.password.length < 6 ? 'Password minimal 6 karakter.' : '');
+    return !$('formAuth').querySelector('.invalid');
+  }
+
+  function validasi(d) {
+    setErr('mapel', d.mapel.length < 2 ? 'Tulis nama mapel (minimal 2 huruf).' : '');
+    setErr('judul', d.judul.length < 3 ? 'Judul minimal 3 karakter.' : '');
+    let pesanTgl = '';
+    if (d.deadline === '') pesanTgl = 'Deadline wajib diisi.';
+    else if (new Date(d.deadline + 'T00:00:00') < hariIni()) pesanTgl = 'Deadline tidak boleh sebelum hari ini.';
+    setErr('deadline', pesanTgl);
+    return !$('form').querySelector('.invalid');
+  }
+
+  // ===== C1 dan C4: tampilan semua halaman ditentukan di sini =====
+  function baris(x) {
+    const u = sisaWaktu(x);
+    return `
+      <div class='tugas ${u.kelas} ${x.id === state.baruId ? 'baru' : ''}'>
+        <input type='checkbox' data-aksi='toggle' data-id='${x.id}' ${x.status === 'Selesai' ? 'checked' : ''} aria-label='Tandai selesai'>
+        <div class='info'>
+          <div class='judul'>${esc(x.judul)}</div>
+          <div class='meta'>${esc(x.mapel)} · ${tglPendek(x.deadline)}<span class='pri ${x.prioritas}'>${x.prioritas}</span></div>
+          <div class='prog'><div class='garis'><i style='width:${x.progres}%'></i></div><span>${x.progres}% \u00b7 ${x.progres >= 100 ? 'selesai' : 'kurang ' + (100 - x.progres) + '%'}</span></div>
+          ${x.catatan ? `<div class='cat-prev'>Catatan: ${esc(x.catatan)}</div>` : ''}
+        </div>
+        <div class='sisa'>${u.teks}</div>
+        <button class='cat' data-aksi='detail' data-id='${x.id}'>Progres</button>
+        <button class='hapus' data-aksi='hapus' data-id='${x.id}'>Hapus</button>
+      </div>`;
+  }
+
+  // Satu fungsi untuk tiga keadaan: memuat, galat, kosong
+  function isi(el, item, kosong) {
+    if (state.status === 'loading') {
+      el.innerHTML = `<div class='skeleton'></div><div class='skeleton'></div><div class='skeleton'></div>`;
+    } else if (state.status === 'error') {
+      el.innerHTML = `<div class='pesan galat'>Gagal memuat data. Periksa koneksi lalu coba lagi.<br><small>${esc(state.galat)}</small><br><br><button class='primary' data-aksi='ulang'>Coba lagi</button></div>`;
+    } else if (item.length === 0) {
+      el.innerHTML = `<div class='pesan'>${kosong}</div>`;
+    } else {
+      el.innerHTML = item.join('');
+    }
+  }
+
+  function render() {
+    const t = state.tugas;
+    const belum = t.filter(x => x.status === 'Belum');
+    const selesai = t.filter(x => x.status === 'Selesai');
+    const mendesak = belum.filter(x => ['u-late', 'u-soon'].includes(sisaWaktu(x).kelas));
+    const persen = t.length ? Math.round(t.reduce((a, x) => a + x.progres, 0) / t.length) : 0;
+    const lebar = n => (t.length ? Math.round(n / t.length * 100) : 0) + '%';
+
+    animAngka($('nTotal'), t.length);
+    animAngka($('nBelum'), belum.length);
+    animAngka($('nSelesai'), selesai.length);
+    animAngka($('nMendesak'), mendesak.length);
+    $('gTotal').style.width = t.length ? '100%' : '0%';
+    $('gBelum').style.width = lebar(belum.length);
+    $('gSelesai').style.width = lebar(selesai.length);
+    $('gMendesak').style.width = lebar(mendesak.length);
+    $('persen').textContent = persen + '%';
+    $('bar').style.width = persen + '%';
+    $('ketProgres').textContent = t.length ? 'Rata-rata progres \u00b7 ' + selesai.length + ' dari ' + t.length + ' tugas selesai' : 'Belum ada tugas';
+    $('infoUser').textContent = belum.length + ' tugas aktif';
+    $('cSemua').textContent = t.length;
+    $('cBelum').textContent = belum.length;
+    $('cSelesai').textContent = selesai.length;
+    $('ketSalam').textContent = mendesak.length
+      ? 'Ada ' + mendesak.length + ' tugas mendesak. Yuk selesaikan dulu.'
+      : (t.length ? 'Tidak ada tugas mendesak. Tetap semangat!' : 'Mulai dengan menambahkan tugas pertamamu.');
+
+    const urut = (a, b) => a.deadline.localeCompare(b.deadline);
+    const pembanding = {
+      deadline: urut,
+      prioritas: (a, b) => PRI[a.prioritas] - PRI[b.prioritas] || urut(a, b),
+      mapel: (a, b) => a.mapel.localeCompare(b.mapel, 'id') || urut(a, b)
+    }[state.urut];
+
+    isi($('listMendesak'), belum.slice().sort(urut).slice(0, 5).map(baris), 'Tidak ada tugas yang menunggu. Santai dulu!');
+
+    const q = state.q.toLowerCase();
+    const tampilan = t
+      .filter(x => state.filter === 'semua' || x.status === state.filter)
+      .filter(x => (x.judul + ' ' + x.mapel).toLowerCase().includes(q))
+      .sort(pembanding);
+    isi($('daftar'), tampilan.map(baris), t.length === 0
+      ? 'Belum ada tugas. Tambahkan tugas pertamamu di atas!'
+      : 'Tidak ada tugas yang cocok dengan filter atau pencarian.');
+
+    isi($('listRiwayat'), selesai.slice().sort((a, b) => urut(b, a)).map(baris), 'Belum ada tugas yang selesai.');
+
+    const grup = {};
+    t.forEach(x => {
+      const k = x.mapel.trim().toLowerCase();
+      grup[k] = grup[k] || { nama: x.mapel.trim(), total: 0, sel: 0, sum: 0 };
+      grup[k].total++;
+      if (x.status === 'Selesai') grup[k].sel++;
+      grup[k].sum += x.progres;
+    });
+    isi($('listMapel'), [`<div class='mapel-grid'>${Object.values(grup).map(g => `
+      <div class='mp'><b>${esc(g.nama)}</b><span>${g.sel} dari ${g.total} selesai \u00b7 progres ${Math.round(g.sum / g.total)}%</span>
+      <div class='garis'><i class='g-selesai' style='width:${Math.round(g.sum / g.total)}%'></i></div></div>`).join('')}</div>`]
+      .filter(() => Object.keys(grup).length), 'Belum ada mapel. Tambahkan tugas dulu.');
+  }
+
+  // ===== C3: ambil data dari server tanpa reload =====
+  function muatData() {
+    state.status = 'loading';
+    render();
+    google.script.run
+      .withSuccessHandler(data => {
+        state.tugas = data.map(x => Object.assign(x, { progres: x.status === 'Selesai' ? 100 : x.progres })); state.status = 'ok'; render();
+        if (state.baruId) setTimeout(() => { state.baruId = null; }, 2000);
+      })
+      .withFailureHandler(err => {
+        if (sesiHabis(err)) return;
+        state.status = 'error'; state.galat = err.message; render();
+      })
+      .getTugas(state.token);
+  }
+
+  // ===== C1: ubah status, tampilan berubah langsung =====
+  function ubahStatus(id, selesai) {
+    const item = state.tugas.find(x => x.id === id);
+    const lama = item.status, lamaP = item.progres;
+    item.status = selesai ? 'Selesai' : 'Belum';
+    item.progres = selesai ? 100 : (item.progres >= 100 ? 0 : item.progres);
+    render();
+    if (selesai && state.tugas.every(x => x.status === 'Selesai')) toast('Semua tugas selesai! Kerja bagus \ud83c\udf89');
+    google.script.run
+      .withFailureHandler(err => {
+        if (sesiHabis(err)) return;
+        item.status = lama; item.progres = lamaP; render(); toast('Gagal mengubah status: ' + err.message);
+      })
+      .updateStatus(state.token, id, item.status);
+  }
+
+  // Hapus tertunda 5 detik: ada kesempatan Urungkan sebelum benar-benar dikirim ke server
+  function hapusTugas(id) {
+    const item = state.tugas.find(x => x.id === id);
+    state.tugas = state.tugas.filter(x => x.id !== id);
+    render();
+    tertunda[id] = setTimeout(() => {
+      delete tertunda[id];
+      google.script.run
+        .withFailureHandler(err => {
+          if (sesiHabis(err)) return;
+          state.tugas = state.tugas.concat(item); render(); toast('Gagal menghapus: ' + err.message);
+        })
+        .deleteTugas(state.token, id);
+    }, 5000);
+    toast('Tugas dihapus', 'Urungkan', () => {
+      clearTimeout(tertunda[id]); delete tertunda[id];
+      state.tugas = state.tugas.concat(item); render();
+    }, 5000);
+  }
+
+  // ===== Progres dan catatan per tugas =====
+  function tampilProgres(p) {
+    $('mSlider').value = p;
+    $('mPersen').textContent = p + '%';
+    $('mKurang').textContent = p >= 100 ? '\u00b7 selesai' : '\u00b7 kurang ' + (100 - p) + '%';
+  }
+  function setProgres(p) { $('mAngka').value = p; $('err-mangka').textContent = ''; tampilProgres(p); }
+  function angkaValid() {
+    const v = $('mAngka').value.trim(), n = Number(v);
+    return v !== '' && Number.isInteger(n) && n >= 0 && n <= 100;
+  }
+
+  function bukaModal(id) {
+    const x = state.tugas.find(t => t.id === id);
+    if (!x) return;
+    state.edit = id;
+    $('mJudul').textContent = x.judul;
+    $('mMeta').textContent = x.mapel + ' \u00b7 deadline ' + tglPendek(x.deadline);
+    setProgres(x.progres);
+    $('mCatatan').value = x.catatan;
+    $('mHitung').textContent = x.catatan.length + '/500';
+    $('modal').hidden = false;
+    $('mSlider').focus();
+  }
+  function tutupModal() { $('modal').hidden = true; state.edit = null; }
+
+  function simpanProgres() {
+    // C2: angka progres divalidasi sebelum dikirim
+    if (!angkaValid()) { $('err-mangka').textContent = 'Isi angka bulat 0-100.'; return; }
+    const n = Number($('mAngka').value);
+    const item = state.tugas.find(x => x.id === state.edit);
+    const catatan = $('mCatatan').value.trim();
+    const lama = { progres: item.progres, catatan: item.catatan, status: item.status };
+    item.progres = n; item.catatan = catatan; item.status = n >= 100 ? 'Selesai' : 'Belum';
+    tutupModal();
+    render();
+    toast(n >= 100 ? 'Tugas selesai! Kerja bagus' : 'Progres disimpan: ' + n + '%, kurang ' + (100 - n) + '%');
+    google.script.run
+      .withFailureHandler(err => {
+        if (sesiHabis(err)) return;
+        Object.assign(item, lama); render(); toast('Gagal menyimpan progres: ' + err.message);
+      })
+      .updateProgres(state.token, item.id, n, catatan);
+  }
+
+  // ===== Event =====
+  document.querySelector('.seg').addEventListener('click', e => {
+    if (e.target.dataset.mode) setMode(e.target.dataset.mode);
+  });
+
+  $('formAuth').addEventListener('submit', e => {
+    e.preventDefault();
+    const d = { nama: $('nama').value.trim(), email: $('email').value.trim().toLowerCase(), password: $('password').value };
+    if (!validasiAuth(d)) return; // data salah berhenti di sini, tidak dikirim ke server
+    const btn = $('btnAuth');
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Memproses...';
+    const fn = state.mode === 'daftar' ? 'daftar' : 'masuk';
+    google.script.run
+      .withSuccessHandler(r => {
+        btn.disabled = false; btn.textContent = label;
+        simpanToken(r.token);
+        $('formAuth').reset();
+        mulaiSesi(r.token, r.nama);
+      })
+      .withFailureHandler(err => {
+        btn.disabled = false; btn.textContent = label;
+        $('err-auth').textContent = err.message;
+      })[fn](d);
+  });
+
+  $('btnKeluar').addEventListener('click', () => {
+    google.script.run.keluar(state.token);
+    simpanToken(null);
+    state.token = null; state.tugas = [];
+    setMode('masuk');
+    tutupModal();
+    tutupSide();
+    tampil('auth');
+  });
+
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const d = { mapel: $('mapel').value.trim(), judul: $('judul').value.trim(), deadline: $('deadline').value, prioritas: $('prioritas').value };
+    if (!validasi(d)) return;
+    const btn = $('btnSimpan');
+    btn.disabled = true;
+    btn.textContent = 'Menyimpan...';
+    const selesaiKirim = () => { btn.disabled = false; btn.textContent = 'Tambah Tugas'; };
+    google.script.run
+      .withSuccessHandler(r => { selesaiKirim(); $('form').reset(); state.baruId = r.id; toast('Tugas ditambahkan'); muatData(); })
+      .withFailureHandler(err => {
+        selesaiKirim();
+        if (sesiHabis(err)) return;
+        toast('Gagal menyimpan: ' + err.message);
+      })
+      .addTugas(state.token, d);
+  });
+
+  // Pindah halaman: sidebar maupun tombol di dalam halaman
+  document.addEventListener('click', e => {
+    const h = e.target.closest('[data-hal]');
+    if (h) buka(h.dataset.hal);
+  });
+  $('burger').addEventListener('click', () => $('side').classList.toggle('buka'));
+  $('scrim').addEventListener('click', tutupSide);
+
+  // Aksi di dalam daftar (berlaku untuk semua halaman)
+  $('konten').addEventListener('click', e => {
+    const el = e.target.closest('[data-aksi]');
+    if (!el) return;
+    if (el.dataset.aksi === 'ulang') muatData();
+    if (el.dataset.aksi === 'hapus') hapusTugas(el.dataset.id);
+    if (el.dataset.aksi === 'detail') bukaModal(el.dataset.id);
+  });
+  $('konten').addEventListener('change', e => {
+    if (e.target.dataset.aksi === 'toggle') ubahStatus(e.target.dataset.id, e.target.checked);
+  });
+  $('pils').addEventListener('click', e => {
+    const b = e.target.closest('[data-filter]');
+    if (!b) return;
+    state.filter = b.dataset.filter;
+    document.querySelectorAll('.pil').forEach(p => p.classList.toggle('aktif', p === b));
+    render();
+  });
+  $('cari').addEventListener('input', e => { state.q = e.target.value; render(); });
+  $('mSlider').addEventListener('input', e => setProgres(Number(e.target.value)));
+  $('mAngka').addEventListener('input', () => {
+    if (!angkaValid()) { $('err-mangka').textContent = 'Isi angka bulat 0-100.'; return; }
+    $('err-mangka').textContent = '';
+    tampilProgres(Number($('mAngka').value));
+  });
+  $('cepat').addEventListener('click', e => {
+    const b = e.target.closest('[data-p]');
+    if (b) setProgres(Number(b.dataset.p));
+  });
+  $('mCatatan').addEventListener('input', e => { $('mHitung').textContent = e.target.value.length + '/500'; });
+  $('mSimpan').addEventListener('click', simpanProgres);
+  $('mBatal').addEventListener('click', tutupModal);
+  $('modal').addEventListener('click', e => { if (e.target === $('modal')) tutupModal(); });
+  $('urut').addEventListener('change', e => { state.urut = e.target.value; render(); });
+
+  $('mata').addEventListener('click', () => {
+    const lihat = $('password').type === 'password';
+    $('password').type = lihat ? 'text' : 'password';
+    $('mata').textContent = lihat ? 'Sembunyi' : 'Lihat';
+  });
+
+  // Pintasan keyboard
+  document.addEventListener('keydown', e => {
+    if ($('app').hidden) return;
+    if (e.key === 'Escape') { tutupModal(); tutupSide(); document.activeElement.blur(); return; }
+    if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+    const peta = { '1': 'ringkasan', '2': 'tugas', '3': 'mapel', '4': 'riwayat' };
+    if (e.key === '/') { e.preventDefault(); buka('tugas'); $('cari').focus(); }
+    else if (e.key === 'n') { e.preventDefault(); buka('tugas'); $('mapel').focus(); }
+    else if (peta[e.key]) buka(peta[e.key]);
+  });
+
+  // Jam berjalan, dan label 'Besok' / 'Terlambat' ikut diperbarui tanpa reload
+  setInterval(() => { if (!$('app').hidden) jam(); }, 1000);
+  setInterval(() => { if (!$('app').hidden && state.status === 'ok') render(); }, 60000);
+
+  // ===== Mulai: pulihkan sesi bila masih ada =====
+  $('deadline').min = new Date().toLocaleDateString('en-CA');
+  const tokenLama = ambilToken();
+  if (!tokenLama) {
+    tampil('auth');
+  } else {
+    google.script.run
+      .withSuccessHandler(r => mulaiSesi(tokenLama, r.nama))
+      .withFailureHandler(() => { simpanToken(null); tampil('auth'); })
+      .infoSesi(tokenLama);
+  }
+</script>
+</body>
+</html>
